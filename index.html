@@ -560,7 +560,13 @@ const target=()=>{const y=scrollY;if(!A.length)return 6;if(y<=A[0][0])return A[0
 measure();addEventListener('resize',measure);addEventListener('load',measure);document.fonts&&document.fonts.ready.then(measure);
 tv=target();
 const navs=[...document.querySelectorAll('.links a')],secs=navs.map(a=>$(a.getAttribute('href')));
-const snd=$('#snd');snd.onclick=()=>{initAudio();if(!ac)return;ac.resume().catch(()=>{});on=!on;nb=null;pf.b=0;snd.setAttribute('aria-pressed',on);snd.querySelector('span').textContent=on?'Music on':'Music'};
+// music starts on open; browsers that block autoplay start it on the first tap, click or key press
+const snd=$('#snd');let userOff=false;
+const syncSnd=()=>{const live=on&&ac&&ac.state==='running';snd.setAttribute('aria-pressed',!!live);snd.querySelector('span').textContent=live?'Music on':on?'Tap for music':'Music'};
+const wake=()=>{if(userOff)return;initAudio();if(!ac)return;on=true;ac.resume().catch(()=>{}).finally(syncSnd)};
+initAudio();if(ac){ac.onstatechange=syncSnd;wake()}syncSnd();
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,wake,{capture:true,passive:true}));
+snd.onclick=()=>{initAudio();if(!ac)return;if(ac.state!=='running'){userOff=false;wake();return}userOff=on;on=!on;nb=null;pf.b=0;syncSnd()};
 // countdown to the wedding day (local time)
 const wed=new Date(2026,11,13).getTime();
 const tick=()=>{const d=wed-Date.now();if(d<=0){$('#cd').hidden=true;return}$('#cdd').textContent=Math.floor(d/864e5);$('#cdh').textContent=Math.floor(d/36e5)%24;$('#cdm').textContent=Math.floor(d/6e4)%60};
