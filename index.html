@@ -85,13 +85,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff0c0;outline-offset:3p
 .map{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);color:#fff3d0;font:600 15px Cinzel,serif;text-decoration:none;background:linear-gradient(#7a1622,#4a0a10)}
 .map:hover{background:linear-gradient(#8c1a28,#5a0d14)}
 .map svg{width:16px;height:16px;fill:currentColor}
+/* photos */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.duo .amp{align-self:center;margin-top:-40px}
+.duo .name{font-size:clamp(24px,2.8vw,38px)}
+.who{margin:0}
+.arch{display:block;width:min(100%,260px);height:auto;aspect-ratio:3/4;object-fit:cover;margin:0 auto 20px;border-radius:999px 999px 12px 12px;border:2px solid var(--gold);outline:1px solid rgba(217,164,65,.7);outline-offset:4px;box-shadow:0 12px 32px rgba(0,0,0,.45);background:#3e070d}
+.together{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;width:min(100%,1040px)}
+.together .arch{width:100%;margin:0}
 /* footer */
 footer{position:relative;z-index:1;text-align:center;padding:40px 16px calc(56px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,3,2,0),#0a0302 40%)}
 .diya{width:clamp(110px,14vw,160px)}
 .fl{transform-origin:100px 100px;animation:fk 1.3s ease-in-out infinite alternate}
 @keyframes fk{40%{transform:scale(.93,1.06)}100%{transform:scale(1.04,.95) skewX(2deg)}}
 footer .name{font-size:clamp(22px,3.4vw,40px)}
-@media(max-width:760px){.events{grid-template-columns:minmax(0,1fr)}.brand{display:none}.sec{min-height:110vh}.bless{min-height:140vh}.date{white-space:normal}}
+@media(max-width:760px){.duo,.together{grid-template-columns:minmax(0,1fr)}.duo .amp{margin-top:0}.together .arch{width:min(100%,280px);margin:0 auto}.events{grid-template-columns:minmax(0,1fr)}.brand{display:none}.sec{min-height:110vh}.bless{min-height:140vh}.date{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gold,.fl,.down svg{animation:none}}
 </style>
 </head>
@@ -133,11 +141,15 @@ footer .name{font-size:clamp(22px,3.4vw,40px)}
   <div class="sheet"><div class="in">
    <p class="kick">WITH THE BLESSINGS OF OUR FAMILIES</p>
    <p class="lead">We joyfully invite you to celebrate the wedding of</p>
+   <div class="duo">
+   <figure class="who"><img class="arch" src="photos/bride.jpg" alt="Sonali Swetapadma Jena" width="800" height="1200" decoding="async" style="object-position:50% 20%">
    <h2 class="name gold">SONALI SWETAPADMA JENA</h2>
-   <div class="parents"><p>Daughter of Mr. Bikram Kumar Jena &amp; Mrs. Nirupama Jena</p><p class="odia sm" lang="or">ଶ୍ରୀ ବିକ୍ରମ କୁମାର ଜେନା ଓ ଶ୍ରୀମତୀ ନିରୁପମା ଜେନାଙ୍କ ସୁପୁତ୍ରୀ</p></div>
+   <div class="parents"><p>Daughter of Mr. Bikram Kumar Jena &amp; Mrs. Nirupama Jena</p><p class="odia sm" lang="or">ଶ୍ରୀ ବିକ୍ରମ କୁମାର ଜେନା ଓ ଶ୍ରୀମତୀ ନିରୁପମା ଜେନାଙ୍କ ସୁପୁତ୍ରୀ</p></div></figure>
    <p class="amp gold">&amp;</p>
+   <figure class="who"><img class="arch" src="photos/groom.jpg" alt="Dharanidhar Das" width="800" height="1200" decoding="async" style="object-position:50% 30%">
    <h2 class="name gold">DHARANIDHAR DAS</h2>
-   <div class="parents"><p>Son of Mr. Ishwara Chandra Das &amp; Mrs. Reena Das</p><p class="odia sm" lang="or">ଶ୍ରୀ ଈଶ୍ୱର ଚନ୍ଦ୍ର ଦାସ ଓ ଶ୍ରୀମତୀ ରୀନା ଦାସଙ୍କ ସୁପୁତ୍ର</p></div>
+   <div class="parents"><p>Son of Mr. Ishwara Chandra Das &amp; Mrs. Reena Das</p><p class="odia sm" lang="or">ଶ୍ରୀ ଈଶ୍ୱର ଚନ୍ଦ୍ର ଦାସ ଓ ଶ୍ରୀମତୀ ରୀନା ଦାସଙ୍କ ସୁପୁତ୍ର</p></div></figure>
+   </div>
   </div></div>
   <div class="rod"></div>
  </div>
@@ -184,14 +196,17 @@ footer .name{font-size:clamp(22px,3.4vw,40px)}
 </section>
 
 <section class="sec" id="invitation" data-t="75.5">
- <div class="card">
+ <div class="card together">
   <svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>
+  <img class="arch" src="photos/couple.jpg" alt="Sonali and Dharanidhar together" width="1000" height="1500" loading="lazy" decoding="async" style="object-position:50% 16%">
+  <div>
   <p class="eng gold" style="font-family:Cinzel,serif;font-style:normal;font-size:clamp(16px,2vw,24px);letter-spacing:.05em;line-height:1.45">YOUR PRESENCE AND BLESSINGS WILL MAKE OUR CELEBRATION COMPLETE.</p>
   <p class="eng gap">With Love &amp; Blessings,</p>
   <h2 class="name gold gap" style="font-size:clamp(24px,4vw,48px)">SONALI SWETAPADMA JENA</h2>
   <p class="amp gold" style="font-size:clamp(30px,4vw,52px)">&amp;</p>
   <h2 class="name gold" style="font-size:clamp(24px,4vw,48px)">DHARANIDHAR DAS</h2>
   <p class="kick gap">WE LOOK FORWARD TO CELEBRATING WITH YOU!</p>
+  </div>
  </div>
 </section>
 </main>
