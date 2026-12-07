@@ -392,12 +392,32 @@ function build(){
  for(let i=0;i<4;i++){const l=mesh(gg('log',()=>new THREE.CylinderGeometry(.06,.07,1.1,6)),M.dark,0,2.22+i*.07,MZ,S,false);l.rotation.set(Math.PI/2,i*Math.PI/4,0,'YXZ')}
  const ember=mesh(new THREE.CircleGeometry(.62,24),gm(new THREE.MeshBasicMaterial({color:col(0xff5a10),transparent:true,toneMapped:false}),1),0,2.2,MZ,S,false);ember.rotation.x=-Math.PI/2;
  for(const [x,z] of[[-1.8,-1.8],[1.8,-1.8],[1.8,1.8],[-1.8,1.8]])kalash(x,1.2,MZ+z,.65);
- for(const sx of[-1,1]){const g=grp(sx*.85,1.2,MZ+3.3);mesh(box(1.3,.12,1),M.gold,0,.3,0,g);mesh(box(1.25,.16,.95),M.red,0,.43,0,g);for(const [lx,lz] of[[-.55,-.4],[.55,-.4],[.55,.4],[-.55,.4]])mesh(box(.08,.26,.08),M.gold,lx,.13,lz,g,false)}
+ for(const sx of[-1,1]){const g=grp(sx*.85,1.2,MZ+4.7);mesh(box(1.3,.12,1),M.gold,0,.3,0,g);mesh(box(1.25,.16,.95),M.red,0,.43,0,g);for(const [lx,lz] of[[-.55,-.4],[.55,-.4],[.55,.4],[-.55,.4]])mesh(box(.08,.26,.08),M.gold,lx,.13,lz,g,false)}
  const fireL=new THREE.PointLight(col(0xff7a2a),3,26,1.6);fireL.position.set(0,3.4,MZ);S.add(fireL);
  const fire=[];for(let i=0;i<46;i++){const m=sprM(flameT,0xffffff,0);const sp=new THREE.Sprite(m);sp.center.set(.5,.15);S.add(sp);fire.push({sp,m,l:rnd(),x:(rnd()-.5)*.9,z:(rnd()-.5)*.9,v:.7+rnd()*.6})}
  const smoke=[];const smokeAt=(x,y,z,n,sc,op)=>{for(let i=0;i<n;i++){const m=sprM(glowT,0x9a8070,0,THREE.NormalBlending);const sp=new THREE.Sprite(m);S.add(sp);smoke.push({sp,m,l:i/n,x,y,z,sc,op,ph:rnd()*6})}};
  smokeAt(0,3.2,MZ,12,3,.07);
  const embers=(()=>{const n=70,p=new Float32Array(n*3),d=[];for(let i=0;i<n;i++)d.push({l:rnd(),x:(rnd()-.5)*.8,z:(rnd()-.5)*.8,v:1+rnd()*1.5,ph:rnd()*6});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=gm(new THREE.PointsMaterial({size:.06,color:col(0xffa040),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}),1);S.add(new THREE.Points(g,m));return{p,d,g}})();
+
+ /* ---- bride and groom taking pheras: faceless figurines, clockwise around the fire ---- */
+ const PR=3.2,LAG=.42,couple=grp(0,1.2,MZ);
+ const skin=std(0x8d5a3c,{roughness:.6}),cream=std(0xeedcb5,{roughness:.55}),veilM=std(0xc0182a,{roughness:.7,side:THREE.DoubleSide}),sash=std(0xe9b84a,{roughness:.7});
+ const cyl=(a,b,h,n=16)=>gg('cy'+a+'_'+b+'_'+h,()=>new THREE.CylinderGeometry(a,b,h,n));
+ const tor=(r,t)=>gg('to'+r+'_'+t,()=>new THREE.TorusGeometry(r,t,8,32));
+ const person=bride=>{const g=new THREE.Group(),b=new THREE.Group();g.add(b);
+  if(bride){mesh(cyl(.16,.46,1,24),M.red,0,.5,0,b);for(const [r,y] of[[.455,.04],[.36,.34]])mesh(tor(r,.025),M.gold,0,y,0,b,false).rotation.x=Math.PI/2;
+   mesh(cyl(.13,.16,.42),M.red,0,1.21,0,b);
+   mesh(gg('veil',()=>new THREE.LatheGeometry([[.02,.2],[.11,.17],[.15,.08],[.19,-.12],[.25,-.42],[.3,-.62]].map(q=>new THREE.Vector2(q[0],q[1])),20,Math.PI*.28,Math.PI*1.44)),veilM,0,1.56,0,b)}
+  else{for(const sx of[-1,1])mesh(cyl(.055,.06,.8),cream,sx*.08,.4,0,b);mesh(cyl(.2,.25,.8,20),cream,0,1.15,0,b);mesh(tor(.25,.02),M.gold,0,.76,0,b,false).rotation.x=Math.PI/2;
+   for(let i=0;i<4;i++)mesh(gg('btn',()=>new THREE.SphereGeometry(.018,8,6)),M.gold,0,1.22+i*.08,.215,b,false);
+   const sf=mesh(gg('safa',()=>new THREE.SphereGeometry(.125,16,12)),M.red,0,1.68,-.01,b);sf.scale.set(1,.72,1.05);mesh(gg('kalgi',()=>new THREE.ConeGeometry(.02,.16,6)),M.gold,0,1.82,.04,b,false)}
+  for(const sx of[-1,1]){const a=mesh(cyl(.035,.04,.5),bride?skin:cream,sx*(bride?.19:.24),1.1,.03,b);a.rotation.z=sx*.12;mesh(gg('hand',()=>new THREE.SphereGeometry(.045,10,8)),skin,sx*(bride?.22:.27),.84,.05,b,false);if(bride)mesh(tor(.045,.012),M.gold,sx*.215,.9,.04,b,false).rotation.x=Math.PI/2}
+  mesh(cyl(.045,.05,.1),skin,0,1.46,0,b);const h=mesh(gg('head',()=>new THREE.SphereGeometry(.1,16,12)),skin,0,1.57,0,b);h.scale.y=1.15;
+  for(const [r,c] of[[.17,M.gold2],[.19,M.red]]){const v=mesh(tor(r,.032),c===M.red?M.red:std(0xf59e0b,{roughness:.8}),0,1.36,.03,b,false);v.rotation.x=Math.PI/2-.35}
+  return g};
+ const groom=person(false),bride=person(true),walkers=[groom,bride];
+ [[groom,0],[bride,LAG]].forEach(([f,a])=>{f.position.set(PR*Math.sin(a),0,PR*Math.cos(a));f.rotation.y=a-Math.PI/2;couple.add(f)});
+ {const G=groom.position,Bp=bride.position,mid=G.clone().lerp(Bp,.5);const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(G.x,1.0,G.z).lerp(Bp,.12),new THREE.Vector3(mid.x,.72,mid.z),new THREE.Vector3(Bp.x,1.28,Bp.z).lerp(G,.1)]);mesh(new THREE.TubeGeometry(curve,24,.022,6),sash,0,0,0,couple,false)}
 
  /* ---- Ganesha shrine ---- */
  const sh=grp(-41.4,0,-101,Math.PI/2);
@@ -484,6 +504,7 @@ function build(){
   for(let i=0;i<NP;i++){const d=PD[i];if(i<act){d.y-=d.v*dt;d.x+=Math.sin(w*.8+d.ph)*dt*.5;d.z+=Math.cos(w*.6+d.ph)*dt*.3;if(d.y<.05){d.y=C.position.y+4+rnd()*12;d.x=(rnd()-.5)*36;d.z=(rnd()-.5)*36}if(d.x>18)d.x-=36;if(d.x<-18)d.x+=36;if(d.z>18)d.z-=36;if(d.z<-18)d.z+=36;dm.position.set(d.x,d.y-C.position.y,d.z);dm.rotation.set(d.ax+w*1.3*d.v,d.ay+w*.9,w*.5+d.ph);dm.scale.setScalar(d.s*L)}else dm.scale.setScalar(0);dm.updateMatrix();fall.setMatrixAt(i,dm.matrix)}
   fall.instanceMatrix.needsUpdate=true;
   dust.position.copy(C.position);for(let i=0;i<ND;i++){let y=dpos[i*3+1]+dt*.18;if(y>14)y-=28;dpos[i*3+1]=y;dpos[i*3]+=Math.sin(w*.5+i)*dt*.05}dg.attributes.position.needsUpdate=true;
+  couple.rotation.y=-w*Math.PI*2/18;walkers.forEach((f,i)=>{f.children[0].position.y=Math.abs(Math.sin(w*3.2+i*1.3))*.025;f.children[0].rotation.z=Math.sin(w*3.2+i*1.3)*.02});
   fairy[0].opacity=L*(.85+.15*Math.sin(w*2));fairy[1].opacity=L*(.6+.4*Math.sin(w*3.1+1));
   R.render(S,C)};
  resize();addEventListener('resize',resize);
